@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "A computational characterization of Turán densities of finite families"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/GhoulRabbit/finite-turan-spectrum"
+url: "https://ghoulrabbit.github.io/finite-turan-spectrum/"
+preferred-citation:
+  type: report
+  title: "A computational characterization of Turán densities of finite families"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/finite-turan-spectrum/tree/v1.0"

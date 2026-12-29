@@ -1,0 +1,1629 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={A computational characterization of Turán densities of finite families},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\score}{\operatorname{val}}
+\newcommand{\parn}{\operatorname{par}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\st}{\mathsf}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\cdeg}{\delta_{\mathrm{co}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\FIN}{\mathrm{FIN}}
+\newcommand{\lang}{\mathcal U}
+\newcommand{\Eq}{\sim}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+A computational characterization of\\
+Turán densities of finite families\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+As the uniformity varies, the codegree Turán densities of single
+hypergraphs are precisely the reals in \([0,1)\) admitting
+nondeterministic lower approximations in time exponential in
+the requested number of bits. The same set is obtained by
+allowing finite forbidden families, all minimum degrees and
+all systems of position restrictions. Every member occurs in
+all sufficiently large uniformities. In each fixed uniformity
+at least three, the single codegree spectrum contains every
+polynomial-time computable real in \([0,1)\). Rationality and
+algebraicity of a single codegree density are each
+\(\Sigma^0_2\)-complete, even locally. We encode a computation
+on each level of a tree whose cell masses decrease more slowly
+than the precision required of the computation. This yields
+linear control of the output error independently of the
+length of the program.
+
+\section{The finite-family spectrum}
+
+For a \(k\)-uniform hypergraph \(H\), the codegree of a
+\((k-1)\)-set is the number of vertices completing it to an
+edge. Write \(\cdeg(H)\) for the least codegree. For a finite
+nonempty family \(\F\) of finite \(k\)-graphs, each with at
+least one edge, put
+\[
+ \gamma(\F)=\lim_{n\to\infty}\ \max_{H}
+                 \frac{\cdeg(H)}{n},
+\]
+where \(H\) runs over the \(n\)-vertex graphs containing no
+member of \(\F\) as a subgraph. See Mubayi and
+Zhao~\cite{MZ} for existence. Write \(\gamma(F)\) for
+\(\gamma(\{F\})\), and \(\Gamma_k\) for the set of these
+single-graph values.
+
+For \(c>0\) let \(\LL_c\) consist of the \(z\in[0,1)\) with
+the following approximation property. A nondeterministic
+Turing machine with a fixed finite number of tapes, on input
+\(1^m\), halts on every branch in time \(O(2^{cm})\).
+Each branch outputs an explicit binary fraction in \([0,1]\),
+with
+\begin{equation}\label{eq:def}
+        z-2^{-m}\ \le\ \max_{\rm branches}\ \text{output}
+                      \ \le\ z .
+\end{equation}
+Write \(\LL=\bigcup_{c>0}\LL_c\). Equivalently,
+one may maximize over guesses of length \(2^{O(m)}\)
+with a deterministic verifier running in time \(2^{O(m)}\).
+The direction of approximation matters for this definition.
+
+Let \(\mathfrak T\) be the set of Turán densities obtained
+from the above families in all uniformities \(k\ge2\), with
+any system \(\mathcal S\subseteq 2^{[k]}\) of position
+restrictions in the sense of Reiher, Rödl and
+Schacht~\cite{RRS}. Thus the test sets \(T\) of ordered
+injective \(k\)-tuples are intersections of arbitrary
+relations, one on each indicated set of positions. The
+density is the supremum of the \(d\) for which arbitrarily
+large \(\F\)-free \(H\) can meet
+\[
+ \#\{\text{ordered edges of }H\text{ in }T\}
+              \ \ge\ d|T|-\eps |V(H)|^k
+\]
+simultaneously for all such \(T\), for each \(\eps>0\).
+This includes ordinary density and every minimum
+\(\ell\)-degree density, \(0\le\ell<k\), normalized by
+\(\binom{n-\ell}{k-\ell}\). For a single restriction on
+\(\ell\) positions see~\cite[Section 2]{Spec}. All these
+densities are less than one by counting copies of a fixed
+member of the forbidden family in the complete graph.
+
+\begin{theorem}\label{thm:main}
+We have
+\[
+       \mathfrak T=\bigcup_{k\ge3}\Gamma_k
+         =\bigcup_{K\ge3}\bigcap_{k\ge K}\Gamma_k=\LL.
+\]
+More precisely, if \(L\ge1\) is an integer and \(0<c<L/2\),
+then
+\[
+  \LL_c\subseteq \Gamma_k
+     \quad\text{for }\
+     \begin{cases}
+       k\ge3 & (L=1),\\
+       k\ge 2L+3 & (L\ge2).
+     \end{cases}
+\]
+\end{theorem}
+
+Thus even if we allow all finite families and all systems of
+restrictions in choosing a number, we can recover it exactly
+as the codegree density of one forbidden hypergraph in every sufficiently large uniformity. In
+particular every polynomial-time computable number in
+\([0,1)\) occurs for a single forbidden triple system.
+For the lower approximation compute two extra places, subtract the error bound, round
+down and clip at zero. Examples include
+\(\exp(-\pi),\ \sum_{j\ge1}10^{-j!}\) and every real
+algebraic number in this interval. For the exponential
+example one can use Machin's formula and the exponential
+series with polynomially many terms and rational arithmetic.
+
+\begin{corollary}\label{cor:degree}
+Fix any positive codimension \(s\). The set of minimum
+\((k-s)\)-degree densities of single forbidden \(k\)-graphs,
+as \(k>s\) varies, is \(\LL\). Each value occurs for every
+sufficiently large \(k\).
+\end{corollary}
+
+The class is strictly smaller than the computable reals in
+\([0,1)\). To see this, list all the finite inputs defining
+\(\mathfrak T\). Start from a closed rational interval inside
+\((0,1)\) and, at step \(i\), keep one of its two outer
+quarters disjoint from a certified enclosure of the \(i\)-th
+density of width less than a third of the interval length.
+Such enclosures are uniformly available by~\cite[Theorems
+1.1 and 1.2]{Tables}. The limit is computable and misses
+the entire list.
+
+\begin{theorem}\label{thm:decision}
+Fix \(k\ge3\). On input of one finite \(k\)-graph with an
+edge, rationality and algebraicity of its codegree density
+are each \(\Sigma^0_2\)-complete under computable many-one
+reductions. Hardness holds with all output densities in any
+prescribed nonempty open interval in \((0,1)\).
+There is a dense set of rational \(p\) in \((0,1)\) for which
+equality to \(p\) is \(\Pi^0_1\)-complete, even with the
+promise that the density is at least \(p\).
+\end{theorem}
+
+Here \(\Sigma^0_2\) denotes predicates
+\(\exists i\,\forall j\, R(x,i,j)\) with decidable \(R\)
+on integers, and \(\Pi^0_1\) denotes the predicates with a
+single universal quantifier. The reductions for rationality
+and algebraicity distinguish rational from Liouville values.
+
+\subsection{Earlier results and the direction of approximation}
+
+Gao, Pikhurko, Rong and Sun~\cite{GPRS} constructed every
+rational codegree density in \([0,1)\) with a finite family.
+Xiao and Yang~\cite{XY} realized generators of prescribed real
+number fields by single hypergraphs arbitrarily close to one.
+Li and Liu~\cite[Theorems 1.1 and 1.2]{LL} obtained
+transcendence and undecidable comparison with fixed rational
+thresholds for finite families in large uniformities.
+Their Turing universality theorem~\cite{TU} encodes computations
+in the ordinary Turán problem. Their spectra for arbitrary
+families~\cite{Spec} allow an infimum over finite subfamilies
+which may fail to be attained. Indeed every real in \([0,1)\)
+is the codegree density of a family with this strict
+nonattainment, by Lin and Zhou~\cite{LZ} and Gao, Pikhurko,
+Rong and Sun~\cite{GPRSt}. Theorem~\ref{thm:main} describes
+exactly which numbers can be obtained by starting instead
+with a finite input and allowing the uniformity to vary.
+
+The algebraic prescription theorem~\cite{Code} and the
+differential equation construction~\cite{Flow} gave single
+codegree values in every uniformity at least three. We shall
+use their product and cyclic window arguments. For the ordinary
+and \((k-2)\)-uniform densities, values in
+\(\LL_{1/128}\) sufficiently close to one were realized
+in~\cite{Comp} by coding a computation with matching penalties.
+That proof optimizes an average. A minimum codegree constraint
+allows a test at each individual vertex, and we shall use
+this to propagate quantitative information down a tree.
+
+The inclusion \(\mathfrak T\subseteq\LL\) is the finite
+approximation theorem~\cite[Theorems 1.1 and 1.2]{Tables}.
+In that algorithm one guesses a finite table, checks it and evaluates its least
+extension probability in time \(2^{O(m)}\). The maximum
+is within the required error after subtracting a known
+allowance. Rational output can be rounded down at two extra
+places. Our task is to reverse this implication. In the
+reversal one can increase the arity of the relations storing
+the computation to allow an arbitrary constant in the
+exponent. We only need a bounded number of numerical tests,
+even for programs of unbounded length.
+
+\subsection{Precision at a small cell}
+
+Consider first a binary tree. Give a vertex at depth \(n\)
+a mass \(w_n=w_0 4^{-n}\). The whole level then has mass
+\(w_0 2^{-n}\). We can ask for a calculation on a square
+of side \(2^n\) using a binary relation on the level.
+With absolute error \(\eps\) in a local degree test, a
+cell near mass \(\eps\) may disappear. If we used the
+first \(n\) binary digits of the answer, this loss would
+cost order \(\sqrt\eps\). The final codegree argument can
+afford only \(O(\eps)\).
+
+Use instead base \(16\), and store the remaining fraction
+of the answer multiplied by the cell mass. If \(p_n\)
+is this quantity and \(d_{n+1}\) the next digit, we ask for
+\[
+              p_n=\frac{d_{n+1}}{16}w_n+\frac14 p_{n+1}.
+\]
+The factor \(1/4\) makes the errors summable. The unseen
+digits now cost at most order \(\eps^2\).
+In the proof we vary the branching number to improve the time
+bound. The strict separation of the two scales makes the
+stability constant independent of the verifier and of
+how many initial levels are checked by a direct list.
+
+\section{A stable system of local tests}\label{sec:tests}
+
+We describe the finite data that will be converted into a
+hypergraph. There are finitely many disjoint nonempty classes,
+with the uniform probability measure on each, written \(\mu_X\)
+for class \(X\). A vertex can have finitely many flags and
+real registers in \([0,1]\). There are bit relations on tuples
+of vertices from specified distinct classes. We use at most
+one bit on any given list of classes, even up to permutations.
+There are two kinds of constraints.
+\begin{enumerate}
+\item Discrete rules forbid finitely many configurations on
+a bounded number of variables, using flags and relation bits.
+Variables of a common class may coincide. These rules hold
+exactly and do not inspect the numerical registers.
+\item A numerical test at a vertex \(v\) of class \(X\)
+is a rational linear equality or inequality using its
+registers, constants and quantities
+\begin{equation}\label{eq:read}
+        \mu_Y\{u:R(v,u)=1,\ u\text{ has a specified flag}\}
+                         \qquad(Y\ne X).
+\end{equation}
+One or both conditions inside the measure may be omitted.
+The test may be conditional on flags of \(v\).
+\end{enumerate}
+A solution with error \(\eps\) allows additive error at
+most \(\eps\) in each numerical test, at every vertex.
+One class \(A\) has an output register \(u\). We distinguish
+some vertices of \(A\) by a root flag.
+
+\begin{proposition}\label{prop:system}
+Let \(L\ge1\), \(0<c<L/2\), and suppose \(0<\beta<1\)
+is given by the upper version of \eqref{eq:def} in time
+\(O(2^{cm})\), that is, the minimum branch output is in
+\([\beta,\beta+2^{-m}]\). There is a system as above of
+arity at most \(2L\) having the following properties.
+\begin{enumerate}
+\item As all prescribed class sizes tend to infinity, there
+are solutions of error \(o(1)\) with every \(u\le\beta\).
+\item In any solution with sufficiently small error \(\eps\)
+there is a root, and every root satisfies
+\(u\ge\beta-C\eps\).
+\end{enumerate}
+The class list, flags, relations, numerical tests, error
+threshold and constant \(C\) can be fixed in terms of \(L,c\)
+alone. Only the list of discrete prohibitions need depend on
+the program. It can be computed given the program and an
+explicit time bound.
+\end{proposition}
+
+Choose an integer \(d\ge1\) with \(2c(d+2)<Ld\) and put
+\[
+ B=2^d,\qquad D=4B,\qquad \alpha=\frac1{2B},\qquad w_0=1/4 .
+\]
+The intended cells are indexed by finite words over
+\(\{0,\ldots,B-1\}\), including the empty word. In each
+class the cell at word \(z\) has mass \(w_0\alpha^{|z|}\).
+The total over all words is \(1/2\). Unused vertices can
+have all incidences empty.
+
+\subsection{Cells and their copies}
+
+Use classes \(A,H,K\) and additional classes \(X\) called
+copies. There is a matching relation \(\Eq\) between \(H\)
+and \(K\), and from each of \(A\) and the copies to both
+\(H,K\). A match is intended to mean membership in the
+same cell. Forbid three corners of a bit rectangle equal
+to one and its fourth corner zero, for each relation.
+Require also that on any triple from \(H,K\) and a third
+class, two matches imply the third. At every vertex equate
+the measures of its matched sets in all classes to which it
+has a matching relation. For example at \(h\in H\) these
+include \(K,A\) and every copy. Put
+\[
+             w(a)=\mu_H\{h:a\Eq h\}\qquad(a\in A).
+\]
+At roots require \(w(a)=w_0\). Equate the proportion of
+roots in \(A\) to \(w_0\) by a test at \(H\). Require all
+roots to have identical \(H\)-neighborhoods, and vertices of
+\(A\) sharing an \(H\)-neighbor to agree on the root flag
+and a digit in \(\{0,\ldots,D-1\}\).
+
+Here and below we explain the rules by stating their
+implications, each with a bounded list of variables.
+For example equality of the \(H\)-neighborhoods of two
+roots is tested on two roots and one arbitrary \(h\).
+No test requires that distinct variables in one class be
+different vertices.
+
+If \(w(a)>10\eps\), the matched sets of \(a\) in \(H,K\)
+are nonempty and completely matched to one another. They
+determine a block in each class, namely all vertices
+matching some member of the other anchor class \(H\) or
+\(K\) in this cell. Indeed take \(h\Eq a\Eq k\).
+The neighbors of \(h\) in any third class are exactly
+those of \(k\), by triangle closure. Changing \(h\) or
+\(k\) inside the cell leaves these sets unchanged. Every
+vertex in a third block has exactly the original matched
+sets in \(H,K\), again by triangle closure. In particular
+each block has mass \(w(a)+O(\eps)\), with absolute error
+at most \(3\eps\), by the equalities at \(a,h,k\).
+Two such cells are equal or disjoint in every class.
+The same conclusion follows starting from a vertex of a copy
+whose \(H\)-neighborhood has measure greater than \(10\eps\).
+This observation will supply an \(A\)-vertex at the next step.
+
+\subsection{Child relations}
+
+For each letter \(i\) choose a separate copy \(X_i\) and
+a bit \(R_i\) on \(A,X_i\). The two numerical tests are
+\begin{align}
+  \mu_{X_i}(R_i(a,\cdot))&=\alpha w(a), \label{eq:out}\\
+  \mu_H\{h:v\Eq h\}&\ge \alpha\,\mu_A(R_i(\cdot,v))
+                          \qquad(v\in X_i).\label{eq:in}
+\end{align}
+We use the notation \(\mu(R)\) for the measure of the set
+where a bit is one. Impose the following discrete rules.
+\begin{enumerate}
+\item Two vertices on the same side sharing an \(H\)-neighbor
+have identical \(R_i\)-neighborhoods. Two sharing an
+\(R_i\)-neighbor have identical \(H\)-neighborhoods.
+Both assertions apply on either side.
+\item A vertex on the receiving side of an arrow may not share
+an \(H\)-neighbor with a root. Receivers for distinct letters
+may not share an \(H\)-neighbor.
+\end{enumerate}
+
+Suppose \(w(a)\ge 30\eps/\alpha\) and \(w(a)>0\).
+Take a receiver \(v\) using \eqref{eq:out}. The entire
+\(A\)-block of \(a\) points to it. By \eqref{eq:in} its
+matched set in \(H\) has measure at least
+\(\alpha(w(a)-3\eps)-\eps>10\eps\).
+It therefore belongs to a full cell. All receivers of \(a\)
+lie in that cell, and the entire \(X_i\)-block of that cell
+receives the arrow. In particular for any \(A\)-representative
+\(a'\) of the child,
+\begin{equation}\label{eq:child}
+                    |w(a')-\alpha w(a)|\le4\eps.
+\end{equation}
+Its parent among the reached cells is unique, since
+agreement of the letters and a common receiver force equality
+of the parent \(H\)-sets. No child is a root. Thus two different
+words cannot lead to the same cell, by tracing back from
+a putative identification.
+
+Consequently for a fixed constant \(C_0\), for example
+\(100/\alpha\), whenever \(w_0\alpha^n\ge C_0\eps\)
+and \(\eps\) is sufficiently small, the whole tree through
+level \(n\) exists with
+\begin{equation}\label{eq:wt}
+       |w(a)-w_0\alpha^j|\le 7\eps\qquad (j\le n).
+\end{equation}
+This follows by summing \eqref{eq:child} as a geometric
+series starting from the root test. The assertion is valid
+at every finite level if \(\eps=0\), which would preclude
+a finite solution.
+
+\subsection{Finite rules on the tree}\label{sec:logic}
+
+We can use additional Boolean relations of arity up to
+\(2L\) on the reached cells. For each argument of each bit
+allocate a fresh copy. Store the bit on the corresponding
+tuple, requiring equality on any two choices of representatives
+matched to the same cells. Explicitly, for each argument
+include an \(A\)-vertex and a common \(H\)-neighbor for it
+and the two representatives. Quantify over all these choices
+in the equality rule. For a discrete prohibition on cells,
+include such witnesses from \(A,H\) for every incidence of
+a relation. A child step is witnessed by \(R_i(a,v)=1\)
+and a common \(H\)-neighbor of \(v\) and the child in \(A\).
+Every reached tuple can supply all the witnesses. The
+rules used below have only positive requirements for the
+presence of these witnesses. The stored bits themselves may
+be required to have either value. This convention also
+allows partial finite trees and empty incidences on unused
+vertices. In arity two this uses only one bit per pair of
+classes, including the matching and child relations.
+
+We next specify a list of discrete prohibitions that checks
+a computation on every full level of the tree. At the cell
+\(0^j\) let the digit flag be \(d_{j+1}\), and put
+\[
+                  b_n=\sum_{j=1}^n d_j D^{-j}.
+\]
+The condition to be checked at level \(n\ge1\) is
+\begin{equation}\label{eq:prefix}
+  \text{some branch at precision }m=(d+2)n
+             \text{ outputs at most }b_n+2D^{-n}.
+\end{equation}
+It implies \(b_n\ge\beta-2D^{-n}\).
+All true base-\(D\) prefixes of \(\beta\) pass, since
+\(\beta-b_n\le D^{-n}\).
+
+Here are details of the verification, including how to use
+a fixed set of relations for all programs. A word \(z\) at
+level \(j\) has address \([z]\) given by its \(j\) base-\(B\)
+digits, starting at address zero. The following bits or
+finite-valued relations are forced by bounded discrete rules.
+A finite alphabet is encoded by a fixed number of bits,
+excluding unused codes.
+\begin{enumerate}
+\item The first and last flags start true at the root,
+and descend respectively through letter \(0\) and letter
+\(B-1\) only. The comparison of depths is forced at a pair
+involving the root by the root flags. At two children copy
+the comparison of the parents.
+\item For words of equal length, immediate succession is
+false at the root pair. At \(xi,yj\) it holds precisely
+when \(x=y,\ j=i+1\), or \(y\) immediately follows \(x\)
+and \(i=B-1,\ j=0\). Equality of cells here can be recorded
+by one further bit. At a root pair use the root flags, and
+at two children require equal letters and equal parents.
+Use false at unequal depths.
+\item For a first word \(x\) and an arbitrary word \(y\)
+store \(\sgn([y]-|x|)\). For the empty \(x\) this is
+determined by the first flag of \(y\). At \(x0\) the sign
+is negative if \(y\) is first. Otherwise copy the sign
+at \(x\) and the immediate predecessor of \(y\).
+\end{enumerate}
+In the last rule the predecessor is included in the
+configuration. It is available in every full level. These
+recursions determine the named relations on the required
+arguments by induction. None asks for a new word to be
+supplied by a discrete rule.
+
+At level \(n\) take both time and tape indices to be
+lexicographically ordered \(L\)-tuples of words of length
+\(n\), giving a square of side \(B^{Ln}\). First, last
+and successor for tuples are Boolean combinations of the
+preceding relations, using the usual carry rule. Store the
+entries of a fixed universal nondeterministic one-tape
+machine on the \(2L\) arguments. The input consists of
+the \(n\) digits, a delimiter, a fixed binary program, an
+end marker and blanks. The program includes the instructions
+to call the approximation machine and compare with the
+threshold in \eqref{eq:prefix}. It computes \(n\) by reading
+up to the delimiter.
+
+For clarity, take a first word \(z=0^n\) as a further
+variable in a check. At an input position whose first
+\(L-1\) entries are first, write \(y\) for the last entry.
+When \(x\) is a first word of depth less than \(n\) and
+\(\sgn([y]-|x|)=0\), require the digit of \(x\).
+The sign with \(x=z\) locates the delimiter. Specify the
+program and end marker by a chain of successive positions
+after the delimiter. If its length after the delimiter is
+\(p\), a position is past the end marker exactly when it
+is \(p\) steps after a position strictly past the delimiter.
+The latter comparison uses the sign with \(z\), or the
+failure of one of the first \(L-1\) entries to be first.
+Thus a second finite chain test forces the blanks. The
+head starts in the first position.
+
+Entries of a row are tape symbols with the state and the
+chosen valid transition recorded at the unique head.
+For consecutive times check the old three-cell window
+against the new central entry. The old transition fixes
+the written letter and the position and state of the next
+head. Only the choice at that next head is free. Use end
+symbols at the boundaries, forbidding a move off the tape.
+An accepting head can remain stationary. Reject every
+nonaccepting head on the last row. Halting rejection has
+no continuation. Starting with the specified initial row,
+induction gives exactly one head per row and a single
+consistent computation. Each check involves a bounded
+tuple of variables, even though each entry is indexed by
+only \(2L\) words.
+
+To bound the size required, a fixed universal one-tape
+machine can simulate \(T\) steps of a specified multitape
+machine with input of length \(n\) in \(O_P((T+n+1)^2)\)
+steps. Here \(P\) denotes the fixed program. One may use
+blocks for the tape symbols and marked head positions, scan
+to collect the scanned symbols, choose one transition and
+scan to carry it out. For a fixed program each block
+and the workspace to interpret a transition have constant
+size. The simulation can keep the program at the left end,
+using a bounded number of full sweeps per step. Computing
+\(m\) and comparing the output with the prefix, including
+any carries, take \(O_P(T+n+1)\) steps on the simulated
+multitape machine. In particular the square fits for every
+\(n\ge n_0(P)\) since \(2c(d+2)<Ld\). The threshold can
+be computed from the clock, with room for the program,
+end marker and accepting padding. A direct implementation
+can use one track per simulated tape in each block, and
+a buffer of program-dependent fixed width moved one block
+at a time. This gives a computable constant in the sweep
+bound.
+
+Activate all square checks by including in each a path of
+\(n_0\) child steps ending at \(z\), where the starting
+word is unrestricted. Increase \(n_0\) to at least one.
+For \(1\le n<n_0\) compute the allowed digit strings by
+exhaustion of the clocked computations. Forbid each failing
+string on the first path from the root through level \(n\).
+The existence of the last cell is included in the test.
+This completes the verification of \eqref{eq:prefix}.
+The lengths of the paths and the number of forbidden
+configurations can grow with the program, while the relation
+list and all numerical tests stay fixed.
+
+\subsection{Reading the answer}
+
+Use a mark on \(H\) and on \(X_0\), allowed to vary within
+a block. At each \(k\in K\) equate the masses of marked
+neighbors in \(H\) and \(X_0\). Put
+\[
+ \begin{split}
+ p(a)&=\mu_H\{h:a\Eq h,\ h\text{ marked}\},\\
+ p^+(a)&=\mu_{X_0}\{v:R_0(a,v)=1,\ v\text{ marked}\}.
+ \end{split}
+\]
+The remaining tests at \(a\) with digit \(e(a)\) are
+\begin{equation}\label{eq:register}
+ p(a)=\frac{e(a)}D w(a)+\frac{1}{\alpha D}p^+(a),
+       \qquad w_0u(a)=p(a)\quad\text{at roots}.
+\end{equation}
+The first equation is imposed everywhere. Each digit gives
+a separate conditional equation, so all coefficients are
+rational. We have \(1/(\alpha D)=1/2\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:system}]
+Choose the largest \(n\) with \(w_0\alpha^n\ge C_0\eps\)
+for small positive \(\eps\), so that \(n\ge1\). For the
+first path write \(p_j\) for \(p(a)\) on the cell \(0^j\).
+At the next cell a vertex of \(K\) witnesses the equality
+of the marked masses up to error \(\eps\). The outgoing
+arrow covers exactly the required block. By
+\eqref{eq:wt} and \eqref{eq:register},
+\[
+ \left|p_j-\frac{d_{j+1}}D w_0\alpha^j
+                    -\frac{p_{j+1}}{\alpha D}\right|
+                     \le 9\eps\qquad(0\le j<n).
+\]
+Iterating, using \(p_n\ge0\), gives \(p_0\ge w_0 b_n-18\eps\).
+Now \(D^{-n}\le\alpha^n<C_0\eps/(w_0\alpha)\).
+Use \eqref{eq:prefix} and the root equation to get the
+claimed lower bound with a constant independent of the
+program.
+
+For the converse use the intended masses down to any fixed
+depth \(N\), with all the specified matches and arrows and
+no further ones. Give first cells the true digits of
+\(\beta\). Set digits elsewhere to zero. In the two marked
+classes use the remaining fraction
+\(D^j(\beta-b_j)\) of the block at \(0^j\), taking \(b_0=0\),
+and mark nothing in other blocks. Use the terminating expansion when available. Set \(u=\beta\) at roots and zero
+elsewhere. At levels less than \(N\) all numerical tests
+are exact. At a leaf the omitted arrow and tail cost
+\(O(w_0\alpha^N)\). Choose accepting computations independently
+on the complete levels, assigning the relation bits to
+the corresponding blocks. All discrete rules hold exactly.
+Unused vertices have no matches, arrows or marks, and lose
+no numerical accuracy. For fixed \(N\), rounding the masses
+and marked counts within each class costs \(o(1)\) as its
+size grows. Taking \(N\) to infinity sufficiently slowly
+proves the first assertion.
+\end{proof}
+
+\section{From local tests to minimum codegree}\label{sec:code}
+
+We now give the conversion, including the changes needed
+when one bit depends on more than two cells. The arithmetic
+is important here. If a test has an error of size \(\delta\),
+we must charge this error to lost degree elsewhere, without
+changing the target.
+
+\subsection{Cyclic windows}
+
+We use the cyclic method of~\cite{XY,Family} in the form
+of~\cite[Sections 4 and 5]{Flow}. Choose
+\[
+  0<a/h<\xi<b/q<1/2,\qquad bh-aq=1,\qquad 0<h<q,\qquad
+        \beta=\frac{b-q\xi}{h\xi-a}\in(0,1).
+\]
+Use a sequence with \(b/q,\xi\to x\) for a fixed irrational
+\(0<x<1/2\) and \(\min(h,q-h)\to\infty\). The number of
+classes, registers and numerical tests from
+Proposition~\ref{prop:system} stays bounded along the sequence.
+The program and the discrete prohibitions may change.
+
+Take \(q\) labels in \(\Z/q\Z\) with windows \(W_i=(i,i+b]\)
+in forward cyclic order. If a probability law \(v\) has
+\(v(W_i)\ge \rho\ge\xi\) for every \(i\) of positive mass,
+then it has full support. Writing \(f_i=v(W_i)-\rho\),
+\[
+ t=\sum_i f_i=b-q\rho,\qquad
+ M=h\rho-a=\frac{1-ht}{q},\qquad t/M\le\beta,
+\]
+with strict inequality for \(\rho>\xi\). More precisely
+\begin{equation}\label{eq:inverse}
+ v_j=M+\sum_{i\notin I_j}f_i,\qquad
+      I_j=\{j+lb\bmod q:0\le l<q-h\}.
+\end{equation}
+Conversely these formulas give the law for any nonnegative
+\(f\) of the indicated sum. To see the support assertion,
+map a positive label to the last positive label in its
+window. A cycle of length \(u\) making \(v'\) turns gives
+\(\xi\le v'/u\le b/q\) by summing the masses and lengths of
+its steps. A fraction strictly between \(a/h,b/q\) has
+denominator at least \(h+q\), forcing \(u=q\).
+The inverse formula has consecutive differences
+\(v_j-v_{j+b}=f_{j-1}-f_j\) and sum \(qM+ht=1\).
+These determine the law. In particular \(M\le v_j<2/q\)
+and \(v_{i+1}\ge M+f_i\). At \(\rho=\xi\), for \(i\ne j\),
+\begin{equation}\label{eq:gap}
+         v(W_i\cap W_j)\le \xi-(h\xi-a),
+\end{equation}
+since either \(i+1\) or \(j+1\) is outside the other window.
+
+All such laws, rescaled to the unit circle, tend to length
+measure uniformly on arcs. Indeed every weak limit gives
+each closed arc of length \(x\) mass at least \(x\), by
+first enlarging the arc. Integration over the starting point
+gives equality almost everywhere. The indicator of an arc
+of irrational length has no zero Fourier coefficient, so
+the limit is uniform. A finite grid gives the assertion.
+
+We record the parts of the window construction we use.
+Take a fixed number \(N\) of groups of a bounded number of
+special labels, and one further label \(w\). All are placed
+in a short interval \(S\) of \(o(q)\) indices at zero,
+with any required bounded spacing. There are disjoint error
+sets \(E_j\) avoiding \(w\) such that
+\[
+       |v_i-v_{i'}|\le\sum_{l\in E_j} f_l
+             \quad(i,i'\text{ in group }j).
+\]
+When \(f\) is supported at \(w\), all the special masses
+are \(M\). Indeed in coordinates \(lb\bmod q\), put the
+groups in disjoint intervals \(J_j\) of lengths tending
+to infinity in \([0,H)\), \(H=\lfloor\min(h,q-h)/5\rfloor\).
+Take \(w\) in \([2H,3H)\) in these coordinates. Changes
+of membership in \(I_i\) occur only in \(J_j\) and its
+translate by \(q-h\). These give \(E_j\), and \(w\in I_i\)
+for every special \(i\). A bounded number of steps meets
+any fixed open arc uniformly in the starting point for large
+\(q\), by the irrational rotation by \(x\). Taking
+a fixed short arc and then shrinking it slowly gives the
+placement in the original order. This proves the bounded
+version of~\cite[Lemma 4.2]{Flow} used here.
+
+There is a set \(D_*\) away from \(S\) and two subsets
+\(D^0,D^1\) of it for which the masses of both subsets
+are greater than \(\xi\), the intersection has mass less
+than \(\xi\) even with \(S\) added, and
+\begin{equation}\label{eq:listgap}
+  v(W_i\cap(D_*\cup S\cup\{j,l\}))<\xi
+                  \qquad\text{for all }i,j,l.
+\end{equation}
+For each of a bounded number of rows we may specify
+membership of each special label and a bit \(\chi\).
+We get a base set \(U\subseteq S\cup D_*\) of mass
+\begin{equation}\label{eq:base}
+ v(U)=\rho+\chi f_w+\sum_{i\in P_U} f_i-\sum_{i\in N_U} f_i ,
+\end{equation}
+with all auxiliary indices distinct across rows and
+different from \(w\).
+
+Here are the details from~\cite[Section 5]{Flow}.
+Choose \(20\lambda<x\) and \(x+8\lambda<1/2\), strengthening
+the latter to \(x+8\lambda<1/3\) for the single triple
+construction. The set
+\[
+ (2\lambda,4\lambda]\ \cup\ (5\lambda,x+2\lambda]\
+                     \cup\ (x+4\lambda,x+5\lambda]
+\]
+has length \(x\) and its intersection with every arc of
+length \(x\) has length uniformly below \(x\). Enlarge it
+slightly to a neighborhood of its closure of length
+\(x+\nu\) inside \((\lambda,x+6\lambda)\), preserving
+the gap. Take the corresponding indices for \(D_*\).
+Delete two different disjoint intervals each of length
+\(3\nu/4\), one for each bit value, to give \(D^0,D^1\).
+The arc estimate proves all strict inequalities.
+Start \(U\) at a window with left end \(5\lambda q+o(q)\).
+Adding the indicator of \(W_P\) and subtracting that of
+\(W_Q\) inserts \((P,Q]\) and removes \((P+b,Q+b]\)
+for a move on the left within the window length.
+Use one move with endpoints \(2\lambda q+o(q),4\lambda q+o(q)\),
+then short disjoint moves surrounding just the requested
+special labels in \(S\), and for \(\chi=1\) a move starting
+at \(w\) in a free gap. Every endpoint other than \(w\)
+and each starting window are chosen fresh. This gives
+\eqref{eq:base}, with the negative endpoints in \(N_U\).
+
+\subsection{Reading a system of tests}\label{sec:reading}
+
+Let \(r\ge3\) and \(2L\le r-1\). In an \(r\)-graph
+the roots are the \((r-1)\)-sets. A pure root (all labels
+equal to \(i\)) may be completed only in \(W_i\).
+We designate some types of roots with all labels distinct
+and special as symbol or test roots. There is one group of
+special labels for each of \(N\) independent copies of the
+system of Proposition~\ref{prop:system}, including one
+label per class and the additional labels described below.
+
+We use vertex flags and one bit on each tuple of the
+specified distinct classes. To read such a bit on an
+\(s\)-tuple, pad to \(r-1\) with distinct private labels.
+The resulting symbol root may be completed only in
+\(D^i\cup S\) when the bit is \(i\), subject also to
+the other rules on an edge. In particular all of \(D^i\)
+is available. Use the same scheme with \(s=1\) for
+each flag bit. The bit belongs to the original tuple. All choices of padding read the same value. For an unpadded
+symbol the use of distinct lists of classes is essential.
+All discrete prohibitions apply to the original data.
+
+A register at a vertex \(v\) of class \(A'\) is the average
+of bits from \(v\) to a fresh private label. Read these
+bits by the same symbol rule, padding when required.
+Every inequality has its own test root consisting of \(v\)
+and \(r-2\) fresh distinct labels. Use its base set \(U\)
+with \(\chi=0\). To add a register, exclude its label
+from \(U\) and allow completion there on bit one. To
+subtract it, include the label and delete the same
+completions. Constants use whole private labels. For
+\eqref{eq:read} make the same change on \(Y\) with the
+given bit and flag conditions. A conditional inequality
+makes the changes only when active. Equality uses both
+signs. An edge restriction is tested on the data of its
+vertices, so it is immaterial whether the full symbol
+root with its padding lies inside that edge.
+
+For precision, introduce a register for each occurrence
+of \eqref{eq:read} and impose its equality to that term in
+two separate inequalities. Clear the fixed denominators
+and give repeated summands distinct private labels,
+using further register equalities. Each row then reads
+at most one class term, with coefficient \(1\) or \(-1\).
+All the new registers have intended values in \([0,1]\). We introduce none for a sum which could exceed one.
+The error in the original tests is at most a fixed multiple
+of the error in the new ones. Finally in every group add a
+row at class \(A\) with \(\chi=1\) subtracting \(u\),
+at all vertices of \(A\).
+
+There are no competing requirements on the completions
+needed by the tests. For \(r\ge4\) two test roots of
+different types use at least \(r+1\) labels in their union,
+since all padding is private. A completion at a special
+label is allowed at any symbol root concerned. An ordinary
+completion outside \(S\) creates no new designated root,
+and a test root with distinct labels cannot belong to an
+edge containing a pure root. For \(r=3\), if a test pair
+has labels \(i<j\) in the order along the short interval,
+include \(i\)
+and exclude \(j\) in the base set, as required by the
+pure rule. Exclude unused special labels. Every special
+completion other than an endpoint uses a private register
+label, a constant label or a class label in a term
+\eqref{eq:read}, never a test padding label. The other
+pairs in such a triple are unrestricted or symbol pairs,
+which allow \(S\). At a pure pair the other pairs allow
+its repeated endpoint by this same convention. This verifies
+compatibility in all cases.
+
+Once the vertex and tuple data are fixed, all prohibitions
+have bounded witnesses, and pullback under a graph
+homomorphism preserves the rules. Indeed tuple bits have
+distinct labels and all discrete rules allow repeated
+assignments to variables of a common class. The real-valued
+registers and inequalities are implemented through degree. No global frequency requirement is imposed on a subgraph.
+
+\begin{lemma}\label{lem:exact}
+For all sufficiently large \(q\) the pure and designated
+roots alone give asymptotic minimum codegree ratio at most
+\(\xi\) in this class. There are examples at every large
+order with all these roots of ratio at least \(\xi-o(1)\),
+with \(f\) supported at \(w\) in the limiting law at
+\(\rho=\xi\).
+\end{lemma}
+\begin{proof}
+Take the latter law and round the sizes. All special
+labels have mass \(M\) and \(f_w=M\beta\). Use part 1 of
+Proposition~\ref{prop:system} independently in each group
+and the prescribed bits. Realize each register to within
+\(o(1)\) by the appropriate number of ones to its private
+label, separately at each vertex. These register bits have
+no other discrete obligations. Include all allowed edges.
+Every test root sees its base plus \(M\) times the signed
+expression, up to \(o(1)\) in normalized degree. At the
+output the loss is at most \(M\beta+o(1)\). Pure and symbol
+roots have the required degree by construction.
+
+For the upper bound suppose a fixed ratio \(\rho>\xi\)
+holds along orders tending to infinity and pass to a limiting
+law. The pure roots force full support. Put \(z=f_w/M\)
+and let
+\[
+  e_j=\frac{1}{M}\left(\sum_{i\in E_j} f_i+
+         \sum_{U\text{ in group }j}\sum_{i\in P_U}f_i\right),
+             \qquad \sum_j e_j\le 2(t/M-z).
+\]
+In group \(j\) all special masses differ from their least
+mass \(M_j\ge M\) by at most \(Me_j\). Replace each by
+\(M_j\) in the changes to the base sets. This costs at
+most \(Me_j\) per term, plus \(o(1)\) uniformly in the
+vertices since \(q\) is fixed. By \eqref{eq:base}, dividing
+by \(M_j\) yields numerical tests with errors at most
+\(C_1 e_j+o(1)\), and the output gives
+\(z\ge u-e_j-o(1)\) at every vertex of \(A\).
+Part 2 of Proposition~\ref{prop:system} therefore gives
+\(z\ge\beta-C_2e_j\) after taking limits, increasing \(C_2\)
+to cover errors outside its small-error range using
+\(0<\beta<1\). Both constants are independent of the number
+of groups and the program. Choose \(N>2C_2\) before choosing
+the special labels. The smallest \(e_j\) gives \(t/M\ge\beta\),
+a contradiction.
+\end{proof}
+
+\subsection{Finite forbidden families}\label{sec:dense}
+
+For the moment use the preceding class on the whole vertex
+set, allowing every edge subject to its rules. In particular
+we do not restrict edges with no pure or designated root.
+Write \(\mathcal A\) for this class.
+
+\begin{lemma}\label{lem:dense}
+Under the hypotheses of Lemma~\ref{lem:exact}, \(\xi\) is the
+codegree density of a finite family of \(r\)-graphs for all
+sufficiently large \(q\). If \(r=3\), the avoiding examples
+can be required to contain every triple transverse to a
+partition into \(Q\) nearly equal parts, for any fixed
+\(Q\) and prescribed positive tolerance on the proportions,
+by taking \(q\) large enough.
+\end{lemma}
+\begin{proof}
+In the lower construction every other root can use every
+ordinary label not already present. These completions
+create no pure or designated root and have mass
+\(1-o_{q\to\infty}(1)\). A missing edge has repeated
+labels or at least two special labels. Grouping labels
+into \(Q\) parts while keeping the special labels together
+gives the partition claim since the largest mass is at
+most \(2/q\) and all special labels have total mass \(o(1)\).
+
+It remains to prove a bounded obstruction statement. We
+give details since the arity of a discrete prohibition may
+be much larger than \(r\). Work in a sufficiently large
+\(n\)-vertex host of minimum codegree at least \(\xi n\)
+outside \(\mathcal A\). Choose a fixed large sample of order
+\(m\) at ratio \(\xi-\eta\) by the hypergeometric tail
+bound, conditioning on each root and taking a union bound.
+Choose \(\eta>0\) small and \(m\) large so that in every
+sample labeling respecting the pure rule each label occurs
+at least \(r-1\) times. Otherwise limiting laws with a
+missing label contradict full support.
+
+For each such labeling fix one pure root of each label in
+the sample. Give every outside vertex the list of labels
+compatible with all fixed roots it completes. An empty list
+is an immediate obstruction to this labeling. With nonempty
+lists a vertex completes at most \(b\) of these roots,
+and equality determines its label, since the corresponding
+sets of \(b\) windows are distinct. Pin these vertices
+and the sample. There are at most
+\((b-q\xi)n+O(m)\) unpinned vertices by summing the
+codegrees. Any complete choice from the lists satisfies
+\(v(W_i)\ge\xi\) for the empirical law, by the fixed roots.
+
+For each \((r-1)\)-set of unpinned vertices record which
+monochromatic labels allow all its pinned neighbors.
+At most one is possible. Indeed, two would bound its
+normalized degree by
+\[
+             \xi-(h\xi-a)+(b-q\xi)+O(m/n)<\xi
+\]
+by \eqref{eq:gap} and \(\beta<1\). Keep one pinned witness
+for every rejection when needed. Impose the resulting
+auxiliary constraints on unpinned vertices. Any two
+assignments on the same subset respecting these constraints
+differ on at most
+\(J_0=(r-2)q(q-1)\) vertices, since \(r-1\) changes
+from one fixed label to another are impossible.
+
+For fixed complete vertex labels a failure of the full
+rules has a bounded witness with these labels. In fact
+each required bit has at most one choice compatible with
+the neighbors of any one padded root reading it, since
+\(v((D^0\cap D^1)\cup S)<\xi\). All padding exists on
+the sample. A rejected choice has a one-neighbor witness.
+After these choices and the flag bits, every remaining
+failure is an edge violation or a specified discrete
+prohibition. This proves the bounded assertion even though
+the determination of a bit may use a vertex outside its
+original tuple.
+
+For completeness start with an assignment satisfying the
+auxiliary constraints. Record a witness of failure, then
+branch on changing one as yet unchanged unpinned vertex
+in the witness to another listed label. At each node
+record a new failure, stopping at depth \(J_0\) after
+recording that failure as well. Include all vertices used
+in this search, together with the sample and the pinned
+certificates of the auxiliary constraints on the recorded
+unpinned sets. Any admissible labeling of this bounded
+subgraph extending the sample differs from the initial
+assignment on at most \(J_0\) of its unpinned vertices.
+It must follow some branch, always changing to its actual
+label, until contradiction. If even the auxiliary constraints
+are inconsistent, take a minimal inconsistent set. Assign
+all but one vertex consistently, try each listed label
+at the remaining vertex and run the same search using
+only auxiliary violations, keeping that last vertex fixed.
+Take the union over sample labelings. This gives a bound
+\(M_0\) independent of \(n\), as in the search
+of~\cite[Lemma 6.2]{Family}.
+
+Forbid every \(r\)-graph of order at most \(M_0\) outside
+\(\mathcal A\). All lower examples avoid them, and above
+\(\xi\) the bounded obstruction and Lemma~\ref{lem:exact}
+apply. This proves the lemma.
+\end{proof}
+
+\section{Realization by one forbidden graph}\label{sec:single}
+
+\subsection{Monotone changes of variable}
+
+An increasing rational fractional linear change of variable
+regular at \(z\in\LL_c\) with image in \((0,1)\) preserves
+\(\LL_c\). A decreasing one gives the upper version used
+in Proposition~\ref{prop:system}. Indeed clip the branch
+outputs to a closed rational interval about \(z\) where the
+map has bounded derivative and values in \([0,1]\).
+Use a constant number of extra places and round in the
+required direction. Before applying the map truncate the
+branch output down to the required number of places.
+This avoids any dependence of the arithmetic cost on the
+full length of a branch output. The extra precision may
+depend on the coefficients, even though the exponent \(c\)
+does not. The argument works uniformly on a fixed compact
+subinterval of regularity.
+
+In particular for fixed \(r\ge 2L+1\) every irrational
+\(\xi\in\LL_c\cap(0,1/2)\), \(c<L/2\), is attained by
+a finite family of \(r\)-graphs in Lemma~\ref{lem:dense}.
+Take any sufficiently late upper continued fraction
+convergent \(b/q\) with its predecessor \(a/h\).
+Writing \(\xi=(bv+a)/(qv+h)\) with \(v>1\) gives
+\(\beta=1/v\in(0,1)\), a decreasing function of \(\xi\)
+for the fixed convergents. Both \(h\) and \(q-h\) tend to
+infinity, the latter being at least the denominator two
+steps back. Because the numerical tests are fixed independently of
+the program, arbitrarily slow growth of these two
+denominators suffices.
+
+We recall the elementary transfer
+\(\Psi(y)=1/(2-y)\) of~\cite[Lemma 4.1]{Code}.
+It applies in each fixed uniformity to finite families,
+preserving singletons. Since
+\[
+       \frac1{1-\Psi(y)}=1+\frac1{1-y},
+\]
+every irrational \(z\in(0,1)\) has the form
+\(\Psi^j(\xi)\) for a unique \(j\ge0\) and
+\(0<\xi<1/2\). The inverse is increasing. Thus the
+finite-family conclusion holds throughout \((0,1)\)
+for irrational inputs in \(\LL_c\).
+
+\subsection{The triple construction}
+
+For \(L=1\) the relations are binary. We give the details
+of applying the product argument of~\cite[Sections 6 and
+7]{Flow} to the new discrete rules. For an irrational
+\(g\in\LL_c\cap(0,1/5)\), put
+\[
+             x=\frac{g}{1-2g},\qquad
+    \xi=\frac{g}{1-(2+1/(J-1))g}.
+\]
+We have \(x<1/3\). Choose \(J\) and the window parameters
+as in~\cite[Lemma 6.1]{Flow}. Explicitly, for a large upper
+convergent \(B'/Q\) of \(x\), take \(P Q-B'D'=1\) with
+\(0<D'<Q\), and put
+\[
+       b=3B'+P,\quad q=3Q+D',\quad h=Q,\quad a=B'.
+\]
+With \(z=b/q-1/(4q^2)\), choose \(J-1\) by rounding
+\((1/x-1/z)^{-1}\). The quantity being inverted is positive
+of order \(q^{-2}\), so
+\(q^2(b/q-\xi)=1/4+O_x(q^{-2})\) and
+\(1/5<\beta<2/5\) for large \(q\).
+We again have upper approximations to \(\beta\) because
+\(\xi\) increases with \(g\). The size of the required
+precision shift in the input program does not affect
+the placement of the labels.
+
+Use three coarse labels \(0,1,Y\), dividing \(Y\) into
+the \(q\) labels \(Y_i\). Take the following class \(\C\).
+\begin{enumerate}
+\item Allow \(001\) and \(11Y\). On class \(1\) form the
+union of the links from vertices in the first
+\(\lfloor q/2\rfloor\) labels of \(Y\) starting at index
+zero. Require this union to contain no \(K_{J+1}\).
+\item Allow \(0Y_iY_j\) when \(i\ne j\) and the pair
+is not designated.
+\item Inside \(Y\) use Section~\ref{sec:code}, keeping
+a triple of three distinct labels only if some pair
+is designated. Allow no other types.
+\end{enumerate}
+These rules are preserved by homomorphic pullback.
+In the clique prohibition each pair may have a different
+link witness. Vertices of a clique must have distinct images.
+
+We verify the hypotheses needed for the product step.
+Use proportions \(g,\ gJ/(J-1),\ g/\xi\) and split class
+\(1\) into \(J\) equal parts, requiring distinct parts only
+in the indicated links. By Lemma~\ref{lem:exact} the pure
+and designated pairs in \(Y\) can attain \(g-o(1)\).
+The other distinct pairs there see \(0\). Pairs \(00,01\)
+see \(1,0\), respectively, and \(1Y\) sees at least
+\(1-1/J\) of class \(1\). The unused half of \(Y\)
+has asymptotic mass approaching \((1-2g)/2>g\) as
+\(q\to\infty\), and \(0Y_i\) sees all but \(o_{q\to\infty}(1)\)
+of \(Y\). This proves the lower bound at large fixed \(q\).
+
+For the separation argument relax to the union of possible
+vertex lists, retaining the clique prohibition. In particular
+for a pair of different \(Y\)-indices \(i,j\), all possible
+third indices within \(Y\) belong to
+\(S\cup D_*\cup\{i,j\}\), by the third rule. Moreover
+all indices in an allowed triple in \(Y\) are pairwise
+comparable in the order directed to the next
+\(\lceil(x+7\lambda)q\rceil\) indices. There are no
+directed triangles in this relation. In a limit at ratio
+\(g'\ge g\), if \(0\) has zero mass the positive indices in
+\(Y\) are pairwise comparable, and at least one exists by
+the rule on \(11\). A pure pair at their maximum forces
+a larger one. Thus \(0\) is present, and so are \(1,Y\).
+The pure windows leave no gap of more than \(b\) steps
+between consecutive positive indices, so the indicated
+half of \(Y\) has a positive index. In its link on class
+\(1\), the minimum degree and Turán's graph theorem require
+mass at least \(g'J/(J-1)\) in class \(1\). Class \(0\)
+has mass at least \(g'\). Consequently the relative
+threshold inside \(Y\) for pure pairs is at least \(\xi\),
+and strictly larger for \(g'>g\). We have full support. The actual rules require the same threshold at every
+designated pair, excluding \(g'>g\) by
+Lemma~\ref{lem:exact}.
+
+Two different coarse labels are separated by pairing with
+\(0\), giving disjoint lists. For \(Y_i\ne Y_j\), pairing
+with \(Y_i\) gives a common list of mass below \(g\)
+by \eqref{eq:listgap} and the bound \(g/\xi\) on the
+mass of \(Y\). The two symbol alternatives also have
+intersection of mass below \(g\). The bounded obstruction
+lemma~\cite[Lemma 6.1]{Code} therefore gives a fixed number
+\(M_1\). This number suffices to detect nonmembership in \(\C\) in any
+sufficiently large host at ratio at least \(g\). A single neighbor certifies the rejection of a bit value.
+One bit to the private label determines a flag. A false
+discrete rule has bounded size for the fixed program.
+
+We recall explicitly which part of the single-graph argument
+uses the discrete rules. A product of triple systems has
+edges precisely on triples projecting to an edge in each
+factor. A phased system has labels in \(\Z/3\Z\) with
+sum one on every edge. The aligned product of phased
+systems keeps tuples of common phase. For any fixed
+\(1/5<\theta_0<\theta<1/3\), take as one factor the
+aligned product of all phased types of large order \(m_0\)
+at ratio at least \(\theta_0\). The ordinary factors are
+all types at a still larger order \(m_1\) at ratio at
+least \(g-\eta\), with an obstruction of order at most
+\(M_1\). Take their product \(P\) with the aligned factor.
+
+The exclusion proof in~\cite[Section 7]{Flow} applies
+with these lists. In the case of a coarse variation in
+an ordinary coordinate, sample rows there retaining the
+obstruction and the variation. The agreement and clique
+arguments in Sections 7.2 and 7.3 of that proof use only
+the coarse types, the pure windows, the above sparsity of
+third indices and the union of links. In particular they
+use the same \(J\) and index half. Exact agreement in
+Section 7.4 uses \eqref{eq:gap}, \eqref{eq:listgap}
+and full support. At this stage the surviving transverse
+representatives give the same vertex labels on each row.
+Every compatible pair of representatives can lift every
+row neighbor by a transverse completion. Hence the
+intersection bound on symbol alternatives forces the same
+bit on a row pair for every such choice. A private label
+then fixes each flag. For a discrete prohibition choose
+mutually compatible representatives of its finitely many
+rows, using the same representative for repeated variables.
+The pruning bound there is taken larger than the size
+of any one prohibition, after fixing the program and
+before taking the factor orders. The prohibition transfers
+even if it specifies no edge. Any conditional rule on an
+edge transfers by lifting that edge, since every bit or flag
+it reads is on those rows. This gives a valid labeling
+on the sampled rows, contradicting the retained obstruction.
+The case of dependence on the aligned coordinate alone uses
+only comparability and the pure rule as in the conclusion
+of that proof. Thus \(P\notin\C\) for sufficiently small
+slack and sufficiently large successive orders. This
+application of the product proof uses no comparison order
+or differential equation on the classes.
+
+The lower examples exclude every homomorphism from \(P\).
+Conversely, above \(g\) by a fixed margin a positive
+proportion of large fixed samples exceed \(g\). Each
+contains a bounded obstruction. Sampling down to \(m_1\)
+retaining it gives a positive density of copies of some
+ordinary factor. The complete partite subgraph theorem
+of Erdős~\cite{Erdos} gives a blowup containing \(P\)
+by projection. Thus \(\gamma(P)=g\). Projection to the
+aligned factor also gives a homomorphism to every aligned
+product of sufficiently large phased systems at ratio at
+least \(\theta\), by sampling each separately down to
+\(m_0\). This is the realization with alignment used in
+\cite[Proposition 10.1]{Code}.
+
+For an arbitrary irrational triple target first invert
+\(\Psi\) to reach \((0,1/2)\). In an interval
+\((1/a,1/(a-1))\) with \(a=3,4,5\), replace the target
+\(g\) by \(ag-1\). This decreases \(g\) and multiplies
+its distance from the right endpoint by \(a\).
+In finitely many steps we reach \((0,1/5)\).
+All inverse changes preserve \(\LL_c\) and irrationality.
+Reverse the steps by~\cite[Proposition 10.1]{Code},
+which preserves alignment for \(a=4,5\) and needs only
+ordinary realization for \(a=3\), and then use \(\Psi\).
+This proves the triple result.
+
+\subsection{Uniformity four and the remaining uniformities}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper inclusion follows from~\cite{Tables} as above.
+The rational values in all uniformities are
+\cite[Theorem 1.1]{High}, including zero from one edge.
+It remains to consider irrational targets. By the transfer
+\(\Psi\) take \(0<g<1/2\).
+
+For \(k=4,\ L=1\), put \(y=2g\), write
+\(y=\Psi^j(\xi)\) as above and apply Lemma~\ref{lem:dense}
+to \(\xi\) with \(r=3\). We recall the completion hypothesis
+in~\cite[Theorem 2.1]{Code}. For a triple family at value
+\(y\), on each sufficiently large vertex set one asks for
+an avoiding triple system of ratio \(y-o(1)\) and a
+four-graph in a monotone class excluding products at a
+specified positive rate, with at least \((y+\delta)n\)
+completions for some \(\delta>0\) on every missing triple.
+Excluding products at rate \(s\) means excluding all nonempty
+finite products of graphs of sufficiently large orders
+with normalized minimum codegrees at least \(s\), uniformly
+in the number of factors.
+
+At \(\xi<1/2\) the nearly equal partition in
+Lemma~\ref{lem:dense} gives this at every positive rate by
+\cite[Lemma 3.1]{Code}. With \(Q\) a large power of three
+and tolerance \(\tau\), the completion ratio is at least
+\[
+       \min\{(Q-1)/(2Q),\,2/3-2/Q\}-Q\tau>\xi .
+\]
+The proof of~\cite[Proposition 4.2]{Code} transfers the
+hypothesis from rate \(s/2\) to rate \(s\) under \(\Psi\).
+It uses the strict surplus, and the construction works for
+each step here. Thus \(y\) has the completion property at
+some \(0<s<g\). Two equal inputs \(y,y\) in
+\cite[Theorem 2.1]{Code} give
+\((1/y+1/y)^{-1}=g\in\Gamma_4\).
+
+For \(k\ge 2L+3\), including \(k\ge5\) when \(L=1\), use
+\(r=2L+1\). The number \(x=g/(1-g)\in(0,1)\) is irrational
+and lies in \(\LL_c\). It is a finite-family codegree
+density of \(r\)-graphs by the first part of this section.
+Since \(k\ge r+2\), the second assertion of
+\cite[Theorem 1.2]{Code} gives \(x/(1+x)=g\in\Gamma_k\).
+This proves the quantitative inclusions. Each \(z\in\LL\)
+admits a large enough integer \(L\), so the set equalities
+follow.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:degree}]
+Write \(\ell=k-s\), and take \(\ell\ge\max(4,s)\).
+We verify the change of parameters in
+\cite[Sections 4--7]{Degree}. For \(\ell\)-degree the only
+variable single codegree inputs there have uniformity
+\(\ell+1\). All algebraic targets are already covered by
+that theorem. For a transcendental input in \(\LL_c\),
+increasing rational fractional linear changes are available
+by the first part of this section. These include the
+positive rescalings and the map \(g\mapsto 2g-1/2\) in
+codimension two as well as the inverse of \(\Psi\).
+
+For the remaining change of variable the construction uses
+a fixed positive rational \(v\) and the maximum
+\[
+       g=\max_{0\le a\le1}\{vP_1(a)+\theta P_2(a)\},
+       \qquad P_i(a)=\binom si a^i(1-a)^{s-i}.
+\]
+With \(x=sa\) at the maximizer its parameters satisfy
+\[
+ \theta=v\frac{2(s-x)(x-1)}{(s-1)x(2-x)},\qquad
+ g=v\frac{P_1(x/s)}{2-x},\qquad 1\le x<2 .
+\]
+Both increase strictly with \(x\). On a compact interval
+about the particular interior solution the inverse
+\(g\mapsto\theta\) has bounded derivative, since the
+derivative of the maximum with respect to \(\theta\)
+is \(P_2(x/s)>0\). It is computable from rational arguments
+to \(m\) places in polynomial time by bisection on \(x\),
+using exact comparisons of rational values. Clip to a
+smaller interval and round down as before. Thus this
+change also preserves \(\LL_c\). Algebraic boundary cases
+can use the algebraic theorem directly. For fixed \(s,c\)
+all needed codegree inputs are therefore available by
+Theorem~\ref{thm:main} once \(\ell\) is large enough.
+The construction cited above supplies the whole lower
+half, then the transfer \(\Psi\) supplies the rest for
+\(s\le\ell\). The opposite inclusion is the upper
+inclusion of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Effective local realization and arithmetic tests}\label{sec:effective}
+
+The set equalities did not require an algorithm for finding
+a graph. For decision problems we need to exhibit such an
+algorithm on some intervals. Two issues are relevant.
+The size of a forbidden discrete configuration depends
+on the program. Also, the products used above were justified
+by limiting arguments with successively chosen orders.
+We give the details of how to make the choices needed for
+the reductions.
+
+\begin{lemma}\label{lem:local}
+Fix \(k\ge3\). Inside every nonempty open interval of
+\((0,1)\) there is an open interval \(I\) with rational
+endpoints and an algorithm with the following property.
+Given a program with an explicit polynomial clock for
+two-sided approximations of a real \(g\in I\) to error
+\(2^{-m}\), it returns a single \(k\)-graph of codegree
+density \(g\).
+\end{lemma}
+
+\begin{proof}
+Start with an irrational center in the given interval.
+Use \(L=1\) and, for example, \(c=1/4\). Choose the finite
+sequence of parameter changes, window data and all placements
+for this center. The strict inequalities used for the lists
+and the placement conditions persist on a small interval.
+Indeed for fixed windows \eqref{eq:inverse} parametrizes the
+possible laws by a closed simplex after rescaling the slack. The tests of positivity and separation have uniform margins.
+The product arguments for triples use the same strict gaps.
+For clarity, in the small triple construction take \(q\)
+large first with the estimates of~\cite[Sections 6 and
+7]{Flow} strict at the center, then keep \(q,J\) fixed.
+The requirement \(J\asymp q^2\) was used in selecting the
+parameters. The windows, proportion bounds, clique test
+and product proof use only the resulting estimates. The
+systems in Section~\ref{sec:tests} have the same quantitative
+constants throughout. For \(k=4\) keep the partition
+tolerance and each strict completion surplus, decreasing
+them as necessary. Choose a rational interval whose closure
+lies in this neighborhood. Realizations in this interval
+use the fixed data directly, including for rational inputs.
+No continued fraction of the new input is needed.
+
+These fixed choices can be built into the algorithm.
+The lemma asserts existence of an algorithm on a subinterval
+and needs no uniform selection of neighborhoods. We detail
+the choices that depend on the input program. Monotone
+changes of variable and rounding have effective clocks on
+the chosen interval. The program gives all discrete rules
+by Section~\ref{sec:logic}. Finite membership in each
+resulting labeled class is decidable by exhaustively
+testing labels, flags and tuple bits. No numerical tests
+have to be decided over the reals.
+
+\medskip
+\noindent\textit{Witness sizes.}
+In Lemma~\ref{lem:dense} the sample size can be fixed on
+the interval, decreasing it in width if necessary. The
+list size, search depth and extra number of vertices per
+bit are bounded in terms of the fixed labels. A brute
+force bound is obtained by taking \(W\) at least \(r\)
+and at least the size of each failed rule including the
+paddings and the one-neighbor certificates for all bit
+occurrences and alternatives. A branching search uses at
+most \(1+q\sum_{i=0}^{J_0}(qW)^i\) nodes per sample
+labeling. Retain \(W\) vertices per node, then add at
+most \(q\) pinned neighbors per \((r-1)\)-set of recorded
+vertices. The union over at most \(q^m\) sample labelings,
+with the sample, gives a computable bound.
+
+For the triple class \(\C\), the same fixed-data argument
+applies to the relaxed class of vertex lists and the clique
+restriction. We explain also an effective version of
+\cite[Lemma 6.1]{Code} for the later steps where the
+relaxed class may itself vary. Suppose the limiting
+hypotheses used above hold at a computable positive
+threshold \(b'\), in a hereditary class of labeled triples
+defined by bounded decidable rules. One can find a rational
+\(\tau>0\) and a large \(m\) so that on all members of
+order at least \(m\) of ratio \(b'-4\tau\) or higher,
+all labels have mass at least \(5\tau\) and all requisite
+intersection bounds hold with upper bound \(b'-5\tau\).
+
+Indeed search for \(\tau,m\) and a rational
+\(\hat b\) within \(\tau/10\) of \(b'\). Test at order
+\(m\) that every labeling in the class at ratio at least
+\(\hat b-6\tau\) has all masses above \(7\tau\) and the
+required intersections below \(\hat b-7\tau\). A large
+enough \(m\) also permits sampling down to that order
+with loss less than \(\tau\) in normalized degree and
+in each listed mass or intersection. This follows by
+conditioning on the sampled pair for the degree bound,
+using the hypergeometric tail bound and a union bound.
+For example require \(m\ge 10/\tau\) and
+\[
+          2(m^2+2^a)\exp(-\tau^2 m/4)<1/4,
+\]
+where \(a\) is the alphabet size for vertices. All subsets
+of labels are then covered. Search succeeds by compactness
+of the limiting laws as \(\tau\) decreases, and sampling
+proves the asserted margins for all larger orders. Strict
+comparisons with the computable threshold are needed only
+to verify the accuracy of \(\hat b\).
+
+Take a sample at ratio \(b'-\tau\) such that all but
+\(\tau n\) outside vertices have at least
+\((b'-2\tau)m\) neighbors in it with each sampled vertex.
+Increasing \(m\) to make \(2m\exp(-\tau^2m/4)<\tau/4\)
+suffices by the same bound and Markov's inequality.
+For each sample labeling all good vertices are forced by
+the pair separation. If the resulting set of size at
+least \((1-\tau)n\) violates the relaxed rules, retain
+a bounded violation. Otherwise the intersection margins
+there force every remaining label. One edge per rejected
+label with the other two vertices good or sampled certifies
+this last assertion. On a full labeling each bit is then
+forced by its intersection bound. Thus starting from the
+largest violation size and including all bit certificates,
+one can multiply the vertex count by \(1+2a\) to include
+all label certificates, then take the union over the
+\(a^m\) sample labelings and the sample. This is a
+computable obstruction bound. The same procedure works
+with just vertex rules and no symbols.
+
+\medskip
+\noindent\textit{Products for triples.}
+Given this bound, enumerate rational sampling thresholds
+strictly below the desired computable density and finite
+factor orders. Require that a sample of the ordinary order
+retaining any one bounded witness in a sufficiently large
+host of ratio at least the target has positive probability
+of meeting the threshold. With slack \(\sigma>0\) certified
+below the difference, a witness bound \(M'\) and ordinary
+order \(m\), it suffices to take
+\[
+      m> 10(M'+2)/\sigma,\qquad
+                  2m^2\exp(-\sigma^2 m/4)<1/2.
+\]
+Condition on the retained vertices and each possible
+sample pair to obtain this estimate. For alignment use
+rational phase thresholds separated from the required
+rate and impose the same sampling bound without a witness.
+Build the products of Section~\ref{sec:single} for these
+parameters, requiring nonempty factor lists, and test
+nonmembership of the product in \(\C\) by finite search.
+The exclusion proof guarantees termination. Every success
+gives the required exact density by the lower construction
+and the sampling and blowup argument, regardless of which
+orders succeed first.
+
+The steps \(y\mapsto (1+y)/a\), \(a=3,4,5\), use the
+same search with the class of~\cite[Proposition 10.1]{Code}.
+Its extra rule excludes a homomorphism of the input graph
+into any one part, a decidable condition with violations
+bounded by the order of the input. Its limiting law at the
+new threshold is uniform and the separation gap follows
+from \(g>1/a\) there. Thus the preceding effective witness
+argument applies. For \(a=4,5\) one chooses a rational
+input alignment rate strictly between \(1/5\) and both
+the output rate and the target, as in that proof, and
+includes the aligned factor. For \(a=3\) it is omitted.
+These finitely many rates can be fixed on a smaller
+interval. The join \(\Psi\) is explicit by
+\cite[Lemma 4.1]{Code}.
+
+\medskip
+\noindent\textit{Products in higher uniformities.}
+We spell out the search for the transfer of
+\cite[Theorem 2.1]{Code}. For \(k\ge5\) the second
+family is empty, the first obtained by the dense
+construction and joins. For \(k=4\) both are the indicated
+triple families. We can decide membership in the completion classes.
+The base tournament class uses a finite labeling, and each
+step of~\cite[Proposition 4.2]{Code} uses a partition,
+maps into a fixed finite set, the preceding class and
+exclusion of a fixed four-graph. The latter four-graphs,
+map sizes and rates can be fixed on the interval since
+the proof uses strict surplus. With no completion required
+one uses the edgeless class.
+
+Write \(b'\) for the target of the transfer and choose a
+rational \(d'\) between the product exclusion rate and
+\(b'\). Enumerate large base sizes \(m\), and form the
+product of the graphs with a base of size \(m\) at ratio
+\(d'\) satisfying condition \((*)\) of
+\cite[Section 2]{Code}. This finite test checks
+nonextendibility of the remaining base colorings on
+subgraphs connected to the base through one link.
+For precision the order cutoff of that construction is
+\[
+  m+3^m H_0(D_0+1),\qquad
+  H_0=\max\bigl(\{k\}\cup
+       \{|V(F)|+(k-3)|E(F)|:F\text{ in either family}\}\bigr),
+\]
+where \(D_0\ge3/d'\) is an integer. It suffices for the
+sample to meet every component of the link of each
+sampled \((k-2)\)-set at least \(k\) times, as well as
+to meet the degree requirement. With \(0<\sigma<b'-d'\),
+impose
+\[
+ m>10k/\min(\sigma,d'),\qquad
+  2m^{k-1}(1+1/d')\exp(-m\min(\sigma,d')^2/4)<1/2 .
+\]
+The conditioned hypergeometric bounds apply since each
+component has at least \(d'n\) vertices and there are at
+most \(1/d'\) components. Hence the bounded obstruction
+argument of that theorem works for this cutoff. Test
+that the list is nonempty and the product has no partition
+in the lower class of the theorem, including the two
+internal conditions. This is decidable and succeeds for
+all large enough \(m\) by the product exclusion in that
+proof. Success gives both bounds. The product cannot be
+a subgraph of a lower example, and the obstruction property
+and blowup argument give the upper bound. This finishes
+the algorithm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision}]
+The upper bounds follow from uniform computability
+in~\cite{Tables}. Equality with a given rational, or
+vanishing of a given polynomial, is a universal decidable
+condition by certified approximation. Quantify over the
+rationals or over nonzero integer polynomials.
+
+Use Lemma~\ref{lem:local} in the prescribed interval.
+Choose a rational \(p\in I\) and a positive dyadic \(r\)
+with \([p,p+r]\subset I\). Given a machine, specify
+the real \(p\) in case of nonhalting and \(p+r2^{-t}\)
+if it first halts at step \(t\ge1\). Simulating a linear
+number of steps gives polynomial-time approximations
+with an explicit clock. Equality with \(p\) is therefore
+\(\Pi^0_1\)-hard under the one-sided promise.
+
+For the other assertions use \(\FIN\), the set of
+programs enumerating finite sets. This is
+\(\Sigma^0_2\)-complete. Finiteness means eventual absence
+of new elements. For a predicate
+\(\exists i\,\forall j\,R(x,i,j)\), at stage \(n\)
+enumerate the least \(i\le n\) passing every test up to
+\(j=n\), or \(n+1\) if none passes. This sequence is
+eventually constant if the predicate holds and tends to
+infinity otherwise.
+
+Let \(e_j\) indicate that at simulation step \(j\) the
+program has just completed the output of a new integer.
+Use the real
+\[
+                       p+r\sum_{j\ge1} e_j 2^{-j!}.
+\]
+The sum is less than one. One can simulate through the
+last \(j\) with \(j!\le m+O(1)\), using a list of the
+completed outputs and computing factorials only up to the
+cutoff. The omitted terms are bounded by a geometric
+tail. This gives uniform polynomial-time approximations
+with explicit clocks. A finite set gives a rational number.
+For an infinite set, truncation at any late nonzero term
+has denominator at most \(C2^{j!}\) and strictly positive
+error at most \(2r2^{-(j+1)!}\). These estimates exclude
+algebraicity. Indeed, evaluating a fixed integer polynomial at
+the approximants gives a lower bound by the reciprocal
+denominator to its degree whenever the value is nonzero,
+while the derivative is bounded on the interval. This
+proves both reductions.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked for work on widely studied problems with substantial
+partial results, and for stronger conclusions where the
+method permitted them. The aim here was to match the
+computational bound for a given family with a converse
+producing one forbidden hypergraph. Astra, an AI assistant from OpenAI,
+proposed the tree of computations, developed the stability
+and realization arguments, checked the proofs and drafted
+the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
+\raggedright
+\bibitem{Erdos}
+P. Erdős, On extremal problems of graphs and generalized graphs,
+\emph{Israel J. Math.} \textbf{2} (1964), 183--190.
+
+\bibitem{GPRS}
+J. Gao, O. Pikhurko, M. Rong, and S. Sun,
+Rational codegree Turán density of hypergraphs,
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), e70577,
+\arxiv{2601.00758}.
+
+\bibitem{GPRSt}
+J. Gao, O. Pikhurko, M. Rong, and S. Sun,
+The spectrum of codegree Turán densities of 3-graphs,
+\arxiv{2611.30861}.
+
+\bibitem{LL}
+H. Li and X. Liu,
+Transcendence and undecidability for \(\ell\)-degree Turán densities,
+\href{https://github.com/xliu2022/xliu2022.github.io/blob/7fc3167288f33c784c549d5692d72160ad8cb27f/Unpolished_Manuscripts/Transcendence\%20and\%20undecidability\%20for\%20ell-degree\%20Turan\%20densities.pdf}{manuscript of 4 August 2026}.
+
+\bibitem{Spec}
+H. Li and X. Liu, On possible Turán densities under general
+uniformity conditions, \arxiv{2610.07049v3}.
+
+\bibitem{TU}
+H. Li and X. Liu, Turing universality, computability,
+and incompleteness in hypergraph Turán theory,
+\arxiv{2609.04295v3}.
+
+\bibitem{LZ}
+H. Lin and W. Zhou, The \(\ell\)-degree Turán densities
+of hypergraphs: infinite families and their finite subfamilies,
+\arxiv{2610.17558}.
+
+\bibitem{MZ}
+D. Mubayi and Y. Zhao, Co-degree density of hypergraphs,
+\emph{J. Combin. Theory Ser. A} \textbf{114} (2007), 1118--1132,
+\href{https://doi.org/10.1016/j.jcta.2006.11.006}{doi:10.1016/j.jcta.2006.11.006}.
+
+\bibitem{Family}
+Z. Nie, Prescribed algebraic numbers as degree Turán densities,
+\href{https://github.com/GhoulRabbit/algebraic-degree-turan-densities/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{Code}
+Z. Nie, Prescribed algebraic codegree densities of single hypergraphs,
+\href{https://github.com/GhoulRabbit/algebraic-single-codegree-densities/tree/v2.0}{preprint, version 2.0}, 2026.
+
+\bibitem{Degree}
+Z. Nie, Exact algebraic values in single degree Turán spectra,
+\href{https://github.com/GhoulRabbit/exact-single-degree-turan/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{Tables}
+Z. Nie, Computing Turán densities under general uniformity conditions,
+\href{https://github.com/GhoulRabbit/computable-turan-densities/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{Flow}
+Z. Nie, Differential equations and prescribed codegree Turán densities,
+\href{https://github.com/GhoulRabbit/differential-equations-codegree-turan/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{Comp}
+Z. Nie, Prescribing ordinary and uniform Turán densities by computation,
+\href{https://github.com/GhoulRabbit/computation-single-turan-spectra/tree/v1.0}{preprint, version 1.0}, 2026.
+
+\bibitem{High}
+Z. Nie, Rational codegree Turán densities of single hypergraphs,
+\href{https://github.com/GhoulRabbit/rational-single-codegree-turan/tree/v2.1}{preprint, version 2.1}, 2026.
+
+\bibitem{RRS}
+C. Reiher, V. Rödl, and M. Schacht, On a generalisation
+of Mantel's theorem to uniformly dense hypergraphs,
+\emph{Int. Math. Res. Not.} (2018), 4899--4941,
+\arxiv{1607.07068}.
+
+\bibitem{XY}
+Y. Xiao and H. Yang, Prescribed number fields in single degree
+Turán spectra, \arxiv{2611.41011v2}.
+
+\end{thebibliography}
+\end{document}
