@@ -2,9 +2,7 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 29 December 2026
 
-[Paper](https://ghoulrabbit.github.io/finite-turan-spectrum/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/finite-turan-spectrum/) · [Version 2.0](https://github.com/GhoulRabbit/finite-turan-spectrum/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/finite-turan-spectrum/tree/v1.0)
-
-[VERSION.md](VERSION.md)
+[Paper](https://ghoulrabbit.github.io/finite-turan-spectrum/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/finite-turan-spectrum/) · [Version 2.0](https://github.com/GhoulRabbit/finite-turan-spectrum/tree/v2.0)
 
 ## The characterization
 
@@ -35,16 +33,6 @@ For context see [Gao, Pikhurko, Rong and Sun, Conjecture 1.2](https://arxiv.org/
 ## 有限禁图族图兰密度的计算刻画
 
 哪些实数能成为单个禁超图的共度图兰密度？允许一致度变化时，答案恰为 [0,1) 中可在精度位数的指数时间内作非确定性下逼近的实数。有限禁图族加一般位置限制得到同一集合。对每个固定 k ≥ 3，只要时间指数 c 满足 0 &lt; c &lt; k − 1，就能用单个 k 一致禁图实现。特别地，所有多项式时间可计算的这类实数均可用单个三一致禁图实现。
-
-## Earlier preprints
-
-This revision incorporates and supersedes four earlier accounts. Each version and its original citation remain available.
-
-- [A computational characterization of Turán densities of finite families, v1.0](https://github.com/GhoulRabbit/finite-turan-spectrum/tree/v1.0) · [Original citation](https://github.com/GhoulRabbit/finite-turan-spectrum/blob/b24e4014104a973947251d2653bd7d2f46241f40/CITATION.cff)
-- [Prescribed algebraic codegree densities of single hypergraphs, v1.0](https://github.com/GhoulRabbit/algebraic-single-codegree-densities/tree/v1.0) · [Original citation](https://github.com/GhoulRabbit/algebraic-single-codegree-densities/blob/39f6ad2767a95fffb0e9bb5b18989882467a1e38/CITATION.cff)
-- [Prescribed algebraic codegree densities of single hypergraphs, v2.0](https://github.com/GhoulRabbit/algebraic-single-codegree-densities/tree/v2.0) · [Original citation](https://github.com/GhoulRabbit/algebraic-single-codegree-densities/blob/d049945a330e89c0b732396a13cfe8ccd1a0edbc/CITATION.cff)
-- [Differential equations and prescribed codegree Turán densities, v1.0](https://github.com/GhoulRabbit/differential-equations-codegree-turan/tree/v1.0) · [Original citation](https://github.com/GhoulRabbit/differential-equations-codegree-turan/blob/e351dd8d57e28faf9a5c5c60ac275158368e0309/CITATION.cff)
-- [Computing Turán densities under general uniformity conditions, v1.0](https://github.com/GhoulRabbit/computable-turan-densities/tree/v1.0) · [Original citation](https://github.com/GhoulRabbit/computable-turan-densities/blob/90ff428009c7e812eb19f85832985fc8c6e9b21d/CITATION.cff)
 
 ## Citation
 
